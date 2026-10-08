@@ -1,0 +1,34 @@
+# Paths and per-dataset settings for the three Spotted datasets.
+# Relative `images` and `locations` paths resolve against `data_root`.
+
+data_root: data/preprocessed  # change to where your data is
+output_root: outputs
+
+datasets:
+  LeopardID102:
+    images: Preprocessed_masked_LeopardID102
+    locations: site_locations.csv
+    # Optional: precomputed HotSpotter pairwise scores, used as-is as a top-k baseline.
+    # hotspotter: path/to/hotspotter_results_LeopardID102.npz
+    max_queries: 15000
+    # Constrained DBSCAN radius (paper, Experimental Settings). `spotted` is used
+    # with the fused location-informed scores, `baseline` with the raw backbone.
+    dbscan_eps:
+      megad: {spotted: 0.44, baseline: 0.21}
+      miewid: {spotted: 0.62, baseline: 0.47}
+
+  SpottedHyenaID109:
+    images: Preprocessed_masked_SpottedHyenaID109
+    locations: SpottedHyenaID109_Locations.csv
+    max_queries: 15000
+    dbscan_eps:
+      megad: {spotted: 0.44, baseline: 0.22}
+      miewid: {spotted: 0.60, baseline: 0.45}
+
+  SpottedHyenaID415:
+    images: Preprocessed_masked_SpottedHyenaID415
+    locations: site_locations.csv
+    max_queries: 30000
+    dbscan_eps:
+      megad: {spotted: 0.49, baseline: 0.19}
+      miewid: {spotted: 0.57, baseline: 0.41}
