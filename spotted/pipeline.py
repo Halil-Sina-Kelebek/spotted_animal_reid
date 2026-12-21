@@ -23,7 +23,7 @@ class Inputs:
 
 def load_inputs(cfg: Config, dataset_name: str, backbone: str) -> Inputs:
     dc = cfg.dataset(dataset_name)
-    dataset = load_dataset(dc.images)
+    dataset = load_dataset(dc.images, drop_multi_animal_crops=cfg.drop_multi_animal_crops)
     features = torch.from_numpy(load_features(cfg.features_path(dataset_name, backbone), dataset))
     distances = camera_distances(dataset.cameras, load_camera_positions(dc.locations))
     s_loc = torch.from_numpy(location_score(distances, dataset.timestamps)).float()

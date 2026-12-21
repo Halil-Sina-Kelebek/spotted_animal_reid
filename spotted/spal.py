@@ -10,6 +10,7 @@ Adapted from SPAL (Jin & Li, "Towards fewer labels: Support pair active learning
 person re-identification", 2022).
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -20,7 +21,7 @@ import torch.nn.functional as F
 from sklearn.neighbors import NearestNeighbors
 from tqdm import tqdm
 
-from spotted.annotation import MATCH, NON_MATCH, UNLABELLED, Curves, greedy_annotation
+from spotted.annotation import MATCH, NON_MATCH, UNLABELLED, Curves, greedy_annotation, vote_on_merge
 from spotted.head import ResidualHead
 
 
@@ -223,6 +224,16 @@ def _with_singletons(clusters: np.ndarray) -> torch.Tensor:
     return torch.from_numpy(labels).long()
 
 
+def fuse_scores(scores: torch.Tensor, s_loc: torch.Tensor | None, fusion_w: float | None = None) -> torch.Tensor:
+    """Combine image similarities with S_loc: the product (the paper; ``fusion_w=None``) or the additive fusion
+    ``(1 - w) * scores + w * s_loc`` (``fusion_w=w``; the weighted-sum fused baseline). No S_loc: unchanged."""
+    if s_loc is None:
+        return scores
+    if fusion_w is None:
+        return scores * s_loc
+    return (1 - fusion_w) * scores + fusion_w * s_loc
+
+
 @dataclass
 class SpalSettings:
     eps: float
@@ -242,11 +253,27 @@ def run_spal(
     confidence_stage: bool = True,
     device: str = "cuda",
     checkpoint: Path | None = None,
+    on_epoch: Callable[[int, int, torch.Tensor], None] | None = None,
+    query_log: list | None = None,
+    verify_merges: bool = False,
+    fusion_w: float | None = None,
 ) -> tuple[Curves, int]:
     """Run SPAL (``confidence_stage=False``) or ConfSPAL until ``max_queries`` queries.
 
     ``features`` are the inputs to the SPAL head: location-head outputs for Spotted,
     raw backbone features for the baselines, which also pass ``s_loc=None``.
+    ``gt`` is only used as the expert's answers, so a noisy expert is simulated by passing a
+    corrupted matrix. Optional, read-only instrumentation: ``on_epoch(epoch, n_queries, memory)``
+    is called before the first SPAL epoch (epoch 0) and after each one, with the instance memory
+    that the next clustering uses; ``query_log`` receives ``(i, j, answer, applied)`` for every
+    query, in order, SPAL and greedy stage alike (``applied``: the label propagated for the pair,
+    -1 for a verification question).
+    ``verify_merges`` (an error-tolerant variant, for the noisy-expert experiment): a "same" answer
+    that would merge two groups with another pair between them is checked by asking about the most
+    similar other pair across the groups (and a third on disagreement); the groups are merged on a
+    majority of "same" answers and cannot-linked otherwise. See ``vote_on_merge``.
+    ``fusion_w``: None (default) multiplies the SPAL similarities by ``s_loc``; a float w uses the additive fusion
+    ``(1 - w) * similarity + w * s_loc`` instead (``fuse_scores``), also for the greedy stage.
     Returns the curves (one entry per SPAL epoch, then per greedy query) and the
     number of queries spent in the SPAL stage.
     """
@@ -254,7 +281,9 @@ def run_spal(
     n = len(features)
     features = features.float().to(device)
     if confidence_stage:
-        budget = int(settings.budget_per_image * n)
+        # Capped at max_queries so a short run (e.g. the eps ablation) can stop inside the
+        # SPAL stage. Full runs are unaffected: their budget is below max_queries.
+        budget = min(int(settings.budget_per_image * n), max_queries)
         max_epochs = settings.epochs
     else:
         # Never the limiting factor: SPAL stops on max_queries, checked between epochs.
@@ -270,13 +299,14 @@ def run_spal(
 
     curves = Curves()
     n_queries = idle_epochs = epoch = 0
+    if on_epoch is not None:
+        on_epoch(0, 0, memory.features)
     pbar = tqdm(total=max_epochs, desc="SPAL epochs")
     while max_epochs is None or epoch < max_epochs:
         with torch.no_grad():
             emb = F.normalize(memory.features, dim=1)
             scores = (emb @ emb.T).cpu()
-        if s_loc is not None:
-            scores = scores * s_loc
+        scores = fuse_scores(scores, s_loc, fusion_w)
         scores = scores.clamp(min=0).numpy()
         dists = (1 - scores).clip(0, 1)
 
@@ -285,12 +315,20 @@ def run_spal(
         for i, j in uncertain_pairs(clusters, dists):
             if n_queries >= budget or graph.is_labelled(i, j):
                 continue
-            if gt[i, j] == 1:
+            answer = int(gt[i, j] == 1)
+            decision, extra = answer, []
+            if answer == 1 and verify_merges:
+                comp_i, comp_j = graph._component(i), graph._component(j)
+                decision, extra = vote_on_merge(comp_i, comp_j, i, j, -dists, gt)
+            if decision == 1:
                 graph.add_match(i, j)
             else:
                 graph.add_non_match(i, j)
-            n_queries += 1
-            queried += 1
+            if query_log is not None:
+                query_log.append((int(i), int(j), answer, decision))
+                query_log.extend((a, b, ans, -1) for a, b, ans in extra)
+            n_queries += 1 + len(extra)
+            queried += 1 + len(extra)
 
         memory.labels = _with_singletons(clusters).to(device)
         _train_epoch(head, memory, features, graph.masks().to(device), optimizer)
@@ -298,13 +336,18 @@ def run_spal(
         pairwise = graph.pairwise()
         curves.record(n_queries, pairwise)
         epoch += 1
+        if on_epoch is not None:
+            on_epoch(epoch, n_queries, memory.features)
         pbar.update(1)
         pbar.set_postfix(queries=n_queries, matches=curves.matches_found[-1])
-        # ConfSPAL keeps training for all its epochs even once the budget is spent.
+        # ConfSPAL keeps training for all its epochs even once the budget is spent,
+        # unless max_queries itself was reached (then there is no greedy stage left).
         if not confidence_stage:
             idle_epochs += queried == 0
             if not (pairwise == UNLABELLED).any() or n_queries >= max_queries or idle_epochs >= settings.patience:
                 break
+        elif n_queries >= max_queries:
+            break
     pbar.close()
     spal_queries = n_queries
 
@@ -314,6 +357,7 @@ def run_spal(
                     "must_link": graph.must_link, "cannot_link": graph.cannot_link}, checkpoint)
 
     if confidence_stage:
-        greedy, _ = greedy_annotation(scores, gt, max_queries, pairwise=pairwise, n_queries=n_queries)
+        greedy, _ = greedy_annotation(scores, gt, max_queries, pairwise=pairwise, n_queries=n_queries,
+                                      query_log=query_log, verify_merges=verify_merges)
         curves.extend(greedy)
     return curves, spal_queries

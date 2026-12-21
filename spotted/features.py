@@ -60,8 +60,15 @@ def save_features(path: Path, dataset: Dataset, features: np.ndarray) -> None:
 
 
 def load_features(path: Path, dataset: Dataset) -> np.ndarray:
-    """Load features saved by :func:`save_features`, checking they match ``dataset``."""
+    """Load features saved by :func:`save_features` for the images of ``dataset``, in its order.
+
+    The saved file may hold more images than ``dataset`` (features are extracted for every image, and
+    ``load_dataset`` can leave some out), but must hold all of them.
+    """
     saved = np.load(path)
-    if list(saved["files"]) != dataset.files:
-        raise ValueError(f"{path} was extracted from a different set of images; re-run extract_features")
-    return saved["features"]
+    row = {f: i for i, f in enumerate(saved["files"].tolist())}
+    missing = [f for f in dataset.files if f not in row]
+    if missing:
+        raise ValueError(f"{path} lacks {len(missing)} images of the dataset (e.g. {missing[0]}); "
+                         "re-run extract_features")
+    return saved["features"][[row[f] for f in dataset.files]]

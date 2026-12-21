@@ -1,0 +1,410 @@
+{
+ "megad": {
+  "spotted": {
+   "hparams": {
+    "lr": 0.001,
+    "epochs": 300,
+    "rank": 128,
+    "lambda_pos": 1.0,
+    "lambda_neg": 4.0,
+    "positive_target": 0.5
+   },
+   "metric": "auc",
+   "score": {
+    "LeopardID102": 0.9469318211078643,
+    "SpottedHyenaID109": 0.8852794152498245,
+    "SpottedHyenaID415": 0.7272026452422142
+   },
+   "score_std": {
+    "LeopardID102": 0.0018604181470259832,
+    "SpottedHyenaID109": 0.0043528916550583,
+    "SpottedHyenaID415": 0.002493042657336129
+   },
+   "default_score": {
+    "LeopardID102": 0.9398721575736999,
+    "SpottedHyenaID109": 0.8741911774873733,
+    "SpottedHyenaID415": 0.6888160806894303
+   },
+   "lodo_seed0": {
+    "LeopardID102": {
+     "chosen_on_others": {
+      "lr": 0.001,
+      "epochs": 300,
+      "rank": 128,
+      "lambda_pos": 1.0,
+      "lambda_neg": 4.0,
+      "positive_target": 0.5
+     },
+     "held_out": 0.9494318276643753,
+     "default": 0.9384232968091964,
+     "pooled_choice": 0.9494318276643753
+    },
+    "SpottedHyenaID109": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 1000,
+      "rank": 128,
+      "lambda_pos": 1.0,
+      "lambda_neg": 0.5,
+      "positive_target": 0.7
+     },
+     "held_out": 0.8659558743238449,
+     "default": 0.8761029422283173,
+     "pooled_choice": 0.8872058868408204
+    },
+    "SpottedHyenaID415": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 300,
+      "rank": 128,
+      "lambda_pos": 1.0,
+      "lambda_neg": 1.0,
+      "positive_target": 0.5
+     },
+     "held_out": 0.7081222400069237,
+     "default": 0.6858204826712608,
+     "pooled_choice": 0.7269273176789284
+    }
+   }
+  },
+  "d2k": {
+   "hparams": {
+    "lr": 0.001,
+    "epochs": 1000,
+    "rank": 128,
+    "lambda_keep": 10.0,
+    "margin": 0.05,
+    "k": 20
+   },
+   "metric": "auc",
+   "score": {
+    "LeopardID102": 0.9599715971946716,
+    "SpottedHyenaID109": 0.9297058796882629,
+    "SpottedHyenaID415": 0.8154845821857453
+   },
+   "score_std": {
+    "LeopardID102": 0.0005014010155386657,
+    "SpottedHyenaID109": 0.00038629068490813825,
+    "SpottedHyenaID415": 0.0012284280453775014
+   },
+   "default_score": {
+    "LeopardID102": 0.958551135659218,
+    "SpottedHyenaID109": 0.9273529422283173,
+    "SpottedHyenaID415": 0.7970980191230774
+   },
+   "lodo_seed0": {
+    "LeopardID102": {
+     "chosen_on_others": {
+      "lr": 0.001,
+      "epochs": 1000,
+      "rank": 128,
+      "lambda_keep": 10.0,
+      "margin": 0.05,
+      "k": 20
+     },
+     "held_out": 0.9596590965986251,
+     "default": 0.9549715876579284,
+     "pooled_choice": 0.9596590965986251
+    },
+    "SpottedHyenaID109": {
+     "chosen_on_others": {
+      "lr": 0.001,
+      "epochs": 1000,
+      "rank": 128,
+      "lambda_keep": 10.0,
+      "margin": 0.05,
+      "k": 20
+     },
+     "held_out": 0.9294117569923401,
+     "default": 0.9283823490142822,
+     "pooled_choice": 0.9294117569923401
+    },
+    "SpottedHyenaID415": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 300,
+      "rank": 128,
+      "lambda_keep": 10.0,
+      "margin": 0.1,
+      "k": 20
+     },
+     "held_out": 0.8118667393922806,
+     "default": 0.794190526008606,
+     "pooled_choice": 0.8165198236703872
+    }
+   }
+  }
+ },
+ "miewid": {
+  "spotted": {
+   "hparams": {
+    "lr": 0.0003,
+    "epochs": 300,
+    "rank": 128,
+    "lambda_pos": 1.0,
+    "lambda_neg": 2.0,
+    "positive_target": 0.5
+   },
+   "metric": "auc",
+   "score": {
+    "LeopardID102": 0.9663352304697035,
+    "SpottedHyenaID109": 0.917999997138977,
+    "SpottedHyenaID415": 0.7581718051433564
+   },
+   "score_std": {
+    "LeopardID102": 0.0005352672223228376,
+    "SpottedHyenaID109": 0.0013868802147191895,
+    "SpottedHyenaID415": 0.003791786742889908
+   },
+   "default_score": {
+    "LeopardID102": 0.9586789774894713,
+    "SpottedHyenaID109": 0.8798529416322708,
+    "SpottedHyenaID415": 0.6996035254001617
+   },
+   "lodo_seed0": {
+    "LeopardID102": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 300,
+      "rank": 128,
+      "lambda_pos": 1.0,
+      "lambda_neg": 2.0,
+      "positive_target": 0.5
+     },
+     "held_out": 0.9654119372367859,
+     "default": 0.9593039661645889,
+     "pooled_choice": 0.9654119372367859
+    },
+    "SpottedHyenaID109": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 300,
+      "rank": 128,
+      "lambda_pos": 1.0,
+      "lambda_neg": 2.0,
+      "positive_target": 0.5
+     },
+     "held_out": 0.9188970506191254,
+     "default": 0.8821323543787003,
+     "pooled_choice": 0.9188970506191254
+    },
+    "SpottedHyenaID415": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 100,
+      "rank": 128,
+      "lambda_pos": 1.0,
+      "lambda_neg": 0.5,
+      "positive_target": 0.5
+     },
+     "held_out": 0.7400330394506455,
+     "default": 0.6919328212738037,
+     "pooled_choice": 0.7507984578609467
+    }
+   }
+  },
+  "d2k": {
+   "hparams": {
+    "lr": 0.0003,
+    "epochs": 300,
+    "rank": 128,
+    "lambda_keep": 10.0,
+    "margin": 0.1,
+    "k": 20
+   },
+   "metric": "auc",
+   "score": {
+    "LeopardID102": 0.9714062577486038,
+    "SpottedHyenaID109": 0.9591764676570893,
+    "SpottedHyenaID415": 0.8455341410636901
+   },
+   "score_std": {
+    "LeopardID102": 0.0004932864119937709,
+    "SpottedHyenaID109": 0.0009176778130552256,
+    "SpottedHyenaID415": 0.0016703665268885258
+   },
+   "default_score": {
+    "LeopardID102": 0.9704687553644181,
+    "SpottedHyenaID109": 0.9550441128015518,
+    "SpottedHyenaID415": 0.8306773114204408
+   },
+   "lodo_seed0": {
+    "LeopardID102": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 300,
+      "rank": 128,
+      "lambda_keep": 10.0,
+      "margin": 0.05,
+      "k": 20
+     },
+     "held_out": 0.970809668302536,
+     "default": 0.9704545587301254,
+     "pooled_choice": 0.9708806931972503
+    },
+    "SpottedHyenaID109": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 300,
+      "rank": 128,
+      "lambda_keep": 10.0,
+      "margin": 0.05,
+      "k": 20
+     },
+     "held_out": 0.9587499976158143,
+     "default": 0.9549999952316284,
+     "pooled_choice": 0.9597794115543365
+    },
+    "SpottedHyenaID415": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 300,
+      "rank": 128,
+      "lambda_keep": 3.0,
+      "margin": 0.1,
+      "k": 20
+     },
+     "held_out": 0.8384911894798279,
+     "default": 0.830699336528778,
+     "pooled_choice": 0.8439151972532273
+    }
+   }
+  }
+ },
+ "dinov2": {
+  "spotted": {
+   "hparams": {
+    "lr": 0.0003,
+    "epochs": 1000,
+    "rank": 128,
+    "lambda_pos": 1.0,
+    "lambda_neg": 0.5,
+    "positive_target": 0.5
+   },
+   "metric": "auc",
+   "score": {
+    "LeopardID102": 0.9422585225105286,
+    "SpottedHyenaID109": 0.881911764740944,
+    "SpottedHyenaID415": 0.6788160797953605
+   },
+   "score_std": {
+    "LeopardID102": 0.001025288684500019,
+    "SpottedHyenaID109": 0.003171497729252616,
+    "SpottedHyenaID415": 0.003704460826720713
+   },
+   "default_score": {
+    "LeopardID102": 0.8946874964237213,
+    "SpottedHyenaID109": 0.8245294159650802,
+    "SpottedHyenaID415": 0.605424008667469
+   },
+   "lodo_seed0": {
+    "LeopardID102": {
+     "chosen_on_others": {
+      "lr": 0.001,
+      "epochs": 1000,
+      "rank": 128,
+      "lambda_pos": 1.0,
+      "lambda_neg": 1.0,
+      "positive_target": 0.5
+     },
+     "held_out": 0.9383522748947144,
+     "default": 0.8904829502105713,
+     "pooled_choice": 0.9430397689342499
+    },
+    "SpottedHyenaID109": {
+     "chosen_on_others": {
+      "lr": 0.001,
+      "epochs": 1000,
+      "rank": 128,
+      "lambda_pos": 1.0,
+      "lambda_neg": 1.0,
+      "positive_target": 0.5
+     },
+     "held_out": 0.880588236451149,
+     "default": 0.8268382370471954,
+     "pooled_choice": 0.8783088207244873
+    },
+    "SpottedHyenaID415": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 1000,
+      "rank": 128,
+      "lambda_pos": 1.0,
+      "lambda_neg": 0.5,
+      "positive_target": 0.5
+     },
+     "held_out": 0.6750000044703484,
+     "default": 0.606773130595684,
+     "pooled_choice": 0.6750000044703484
+    }
+   }
+  },
+  "d2k": {
+   "hparams": {
+    "lr": 0.001,
+    "epochs": 1000,
+    "rank": 128,
+    "lambda_keep": 3.0,
+    "margin": 0.02,
+    "k": 20
+   },
+   "metric": "auc",
+   "score": {
+    "LeopardID102": 0.9528693163394928,
+    "SpottedHyenaID109": 0.8987205868959427,
+    "SpottedHyenaID415": 0.7438821583986283
+   },
+   "score_std": {
+    "LeopardID102": 0.0007053818358171768,
+    "SpottedHyenaID109": 0.0008879745962856925,
+    "SpottedHyenaID415": 0.0008956309474460464
+   },
+   "default_score": {
+    "LeopardID102": 0.9513210260868072,
+    "SpottedHyenaID109": 0.8941176462173461,
+    "SpottedHyenaID415": 0.7056167390942573
+   },
+   "lodo_seed0": {
+    "LeopardID102": {
+     "chosen_on_others": {
+      "lr": 0.003,
+      "epochs": 1000,
+      "rank": 128,
+      "lambda_keep": 3.0,
+      "margin": 0.02,
+      "k": 20
+     },
+     "held_out": 0.9514204531908035,
+     "default": 0.9516335189342499,
+     "pooled_choice": 0.9537642061710357
+    },
+    "SpottedHyenaID109": {
+     "chosen_on_others": {
+      "lr": 0.003,
+      "epochs": 1000,
+      "rank": 32,
+      "lambda_keep": 3.0,
+      "margin": 0.05,
+      "k": 10
+     },
+     "held_out": 0.8877941191196441,
+     "default": 0.8970588237047196,
+     "pooled_choice": 0.8991911798715592
+    },
+    "SpottedHyenaID415": {
+     "chosen_on_others": {
+      "lr": 0.0003,
+      "epochs": 300,
+      "rank": 128,
+      "lambda_keep": 1.0,
+      "margin": 0.1,
+      "k": 10
+     },
+     "held_out": 0.6959801778197289,
+     "default": 0.7094713613390923,
+     "pooled_choice": 0.7438050657510757
+    }
+   }
+  }
+ }
+}

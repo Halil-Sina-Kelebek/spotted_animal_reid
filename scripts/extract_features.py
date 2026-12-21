@@ -20,6 +20,7 @@ def main():
     args = parser.parse_args()
 
     cfg = load_config(args.config) if args.config else load_config()
+    # Every labelled image, multi-animal crops included: load_features picks the subset load_inputs uses.
     dataset = load_dataset(cfg.dataset(args.dataset).images)
     print(f"{args.dataset}: {len(dataset)} images of {len(dataset.identities)} individuals")
     features = extract_features(dataset, args.backbone, device=args.device, batch_size=args.batch_size)

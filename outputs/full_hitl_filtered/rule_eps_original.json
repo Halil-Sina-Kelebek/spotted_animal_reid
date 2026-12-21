@@ -1,0 +1,44 @@
+{
+ "LeopardID102": {
+  "megad": {
+   "backbone_sloc": 0.41,
+   "baseline": 0.22
+  },
+  "miewid": {
+   "backbone_sloc": 0.6,
+   "baseline": 0.49
+  },
+  "dinov2": {
+   "backbone_sloc": 0.14,
+   "baseline": 0.03
+  }
+ },
+ "SpottedHyenaID109": {
+  "megad": {
+   "backbone_sloc": 0.38,
+   "baseline": 0.25
+  },
+  "miewid": {
+   "backbone_sloc": 0.53,
+   "baseline": 0.45
+  },
+  "dinov2": {
+   "backbone_sloc": 0.11,
+   "baseline": 0.03
+  }
+ },
+ "SpottedHyenaID415": {
+  "megad": {
+   "backbone_sloc": 0.36,
+   "baseline": 0.18
+  },
+  "miewid": {
+   "backbone_sloc": 0.49,
+   "baseline": 0.4
+  },
+  "dinov2": {
+   "backbone_sloc": 0.05,
+   "baseline": 0.02
+  }
+ }
+}

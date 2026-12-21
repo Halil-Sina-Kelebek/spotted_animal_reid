@@ -1,0 +1,62 @@
+{
+ "LeopardID102": {
+  "megad": {
+   "backbone_sloc": 0.41,
+   "baseline": 0.22,
+   "spotted_tuned": 0.44,
+   "d2k_tuned": 0.4
+  },
+  "miewid": {
+   "backbone_sloc": 0.6,
+   "baseline": 0.49,
+   "spotted_tuned": 0.44,
+   "d2k_tuned": 0.59
+  },
+  "dinov2": {
+   "backbone_sloc": 0.14,
+   "baseline": 0.03,
+   "spotted_tuned": 0.45,
+   "d2k_tuned": 0.11
+  }
+ },
+ "SpottedHyenaID109": {
+  "megad": {
+   "backbone_sloc": 0.38,
+   "baseline": 0.25,
+   "spotted_tuned": 0.44,
+   "d2k_tuned": 0.36
+  },
+  "miewid": {
+   "backbone_sloc": 0.53,
+   "baseline": 0.45,
+   "spotted_tuned": 0.44,
+   "d2k_tuned": 0.49
+  },
+  "dinov2": {
+   "backbone_sloc": 0.11,
+   "baseline": 0.03,
+   "spotted_tuned": 0.42,
+   "d2k_tuned": 0.09
+  }
+ },
+ "SpottedHyenaID415": {
+  "megad": {
+   "backbone_sloc": 0.36,
+   "baseline": 0.18,
+   "spotted_tuned": 0.36,
+   "d2k_tuned": 0.35
+  },
+  "miewid": {
+   "backbone_sloc": 0.49,
+   "baseline": 0.4,
+   "spotted_tuned": 0.37,
+   "d2k_tuned": 0.35
+  },
+  "dinov2": {
+   "backbone_sloc": 0.05,
+   "baseline": 0.02,
+   "spotted_tuned": 0.34,
+   "d2k_tuned": 0.03
+  }
+ }
+}

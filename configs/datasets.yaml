@@ -3,12 +3,17 @@
 
 data_root: data/preprocessed  # change to where your data is
 output_root: outputs
+# Leave out the per-animal crops of photos with several animals (files *_HYENA<N>, for every species): each
+# crop is filed under every animal identified in the photo, so its identity is unknown. All results of the
+# paper use true; false loads every labelled image.
+drop_multi_animal_crops: true
 
 datasets:
   LeopardID102:
     images: Preprocessed_masked_LeopardID102
     locations: site_locations.csv
-    # Optional: precomputed HotSpotter pairwise scores, used as-is as a top-k baseline.
+    # Optional: precomputed HotSpotter pairwise scores, used as-is as a top-k baseline (paper: ibeis 2.4.0,
+    # default settings except K=126 nearest neighbours per query feature; .npz with score_matrix, gt_matrix).
     # hotspotter: path/to/hotspotter_results_LeopardID102.npz
     max_queries: 15000
     # Constrained DBSCAN radius (paper, Experimental Settings). `spotted` is used

@@ -172,5 +172,25 @@ wandb/
 models/
 __pycache__/
 *wandb*
-# Spotted pipeline outputs (features, results, figures)
-outputs/
+# Spotted pipeline outputs (features, results, figures) are not tracked. The experiment code under
+# outputs/<experiment>/ and the small inputs its runs read (selected hyperparameters, eps files) are.
+outputs/**
+!outputs/**/
+!outputs/**/*.py
+!outputs/**/*.sh
+!outputs/**/README.md
+!outputs/head_tuning/selected.json
+!outputs/head_tuning/results/*.jsonl
+!outputs/head_tuning/results_additive/selected.json
+!outputs/head_tuning/results_additive/eval.json
+!outputs/full_hitl_filtered/rule_eps_*.json
+!outputs/eps_selection_filtered/rule_eps.json
+!outputs/lodo_hitl/rule_eps_lodo.json
+!outputs/lodo_hitl/eps/rule_eps.json
+!outputs/lodo_hitl/combos.txt
+!outputs/fusion_hitl/fusion_w.json
+!outputs/eps_sweep/eps/*.json
+!outputs/eps_sweep/refs.csv
+!outputs/eps_sweep/jobs_*.txt
+# Tables and figures that the outputs/ scripts write for the paper
+paper/

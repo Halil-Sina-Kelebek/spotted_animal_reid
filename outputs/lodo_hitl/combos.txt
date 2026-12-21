@@ -1,0 +1,5 @@
+SpottedHyenaID415 megad spotted_lodo
+SpottedHyenaID415 miewid spotted_lodo
+LeopardID102 dinov2 spotted_lodo
+SpottedHyenaID109 megad spotted_lodo
+SpottedHyenaID109 dinov2 spotted_lodo

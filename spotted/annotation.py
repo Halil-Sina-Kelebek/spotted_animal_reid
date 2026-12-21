@@ -70,17 +70,47 @@ def propagate(pairwise: np.ndarray, i: int, j: int, label: int) -> None:
     np.fill_diagonal(pairwise, MATCH)
 
 
+def vote_on_merge(nodes_i, nodes_j, i: int, j: int, similarity: np.ndarray, gt: np.ndarray):
+    """Check an expert's "same" for (i, j) before merging the groups ``nodes_i`` and ``nodes_j``.
+
+    Asks about the most similar other pair across the two groups, and on disagreement the next one;
+    returns (decision, [(a, b, answer), ...]) with decision 1 (merge) on a majority of "same" answers,
+    including the first, and 0 (cannot-link the groups) otherwise; a 1-1 tie is decided "different", as a
+    missed match costs less than a false merge. Groups with no other pair between them are merged unchecked.
+    """
+    nodes_i, nodes_j = np.asarray(nodes_i), np.asarray(nodes_j)
+    if len(nodes_i) * len(nodes_j) < 2:
+        return 1, []
+    cross = similarity[np.ix_(nodes_i, nodes_j)].astype(np.float64, copy=True)
+    cross[np.flatnonzero(nodes_i == i)[:, None], np.flatnonzero(nodes_j == j)[None, :]] = -np.inf
+    order = np.argsort(-cross, axis=None, kind="stable")[:min(2, cross.size - 1)]  # never (i, j) itself
+    extra, votes = [], [1]
+    for flat in order:
+        a, b = np.unravel_index(flat, cross.shape)
+        a, b = int(nodes_i[a]), int(nodes_j[b])
+        ans = int(gt[a, b] == 1)
+        extra.append((a, b, ans))
+        votes.append(ans)
+        if len(votes) == 2 and ans == 1:
+            break
+    return int(sum(votes) * 2 > len(votes)), extra
+
+
 def greedy_annotation(
     scores: np.ndarray,
     gt: np.ndarray,
     max_queries: int,
     pairwise: np.ndarray | None = None,
     n_queries: int = 0,
+    query_log: list | None = None,
+    verify_merges: bool = False,
 ) -> tuple[Curves, np.ndarray]:
     """Repeatedly ask the expert about the highest-scoring unlabelled pair.
 
     Starts from ``pairwise`` and ``n_queries`` when continuing an earlier stage, and
     stops after ``max_queries`` queries in total or once every pair is labelled.
+    ``gt`` gives the expert's answers; ``query_log``, if given, receives ``(i, j, answer, applied)``
+    for every query (-1: a verification question). ``verify_merges``: see ``vote_on_merge``.
     """
     if pairwise is None:
         pairwise = new_pairwise(len(scores))
@@ -90,9 +120,17 @@ def greedy_annotation(
         masked = np.where(pairwise == UNLABELLED, scores, -1.0)
         i, j = np.unravel_index(np.argmax(masked), masked.shape)
         label = int(gt[i, j])
-        n_queries += 1
-        propagate(pairwise, i, j, label)
+        decision, extra = label, []
+        if label == MATCH and verify_merges:
+            _, components = connected_components(pairwise == MATCH, directed=False)
+            decision, extra = vote_on_merge(np.flatnonzero(components == components[i]),
+                                            np.flatnonzero(components == components[j]), i, j, scores, gt)
+        if query_log is not None:
+            query_log.append((int(i), int(j), label, decision))
+            query_log.extend((a, b, ans, -1) for a, b, ans in extra)
+        n_queries += 1 + len(extra)
+        propagate(pairwise, i, j, MATCH if decision == 1 else NON_MATCH)
         curves.record(n_queries, pairwise)
-        pbar.update(1)
+        pbar.update(1 + len(extra))
     pbar.close()
     return curves, pairwise

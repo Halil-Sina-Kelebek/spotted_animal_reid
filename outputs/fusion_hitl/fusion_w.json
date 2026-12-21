@@ -1,0 +1,17 @@
+{
+ "LeopardID102": {
+  "megad": 0.6,
+  "miewid": 0.2,
+  "dinov2": 0.7
+ },
+ "SpottedHyenaID109": {
+  "megad": 0.6,
+  "miewid": 0.4,
+  "dinov2": 0.8
+ },
+ "SpottedHyenaID415": {
+  "megad": 0.6,
+  "miewid": 0.3,
+  "dinov2": 0.7
+ }
+}

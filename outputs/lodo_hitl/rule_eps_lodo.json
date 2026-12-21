@@ -1,0 +1,35 @@
+{
+ "LeopardID102": {
+  "megad": {
+   "spotted_lodo": 0.44
+  },
+  "miewid": {
+   "spotted_lodo": 0.44
+  },
+  "dinov2": {
+   "spotted_lodo": 0.45
+  }
+ },
+ "SpottedHyenaID109": {
+  "megad": {
+   "spotted_lodo": 0.28
+  },
+  "miewid": {
+   "spotted_lodo": 0.44
+  },
+  "dinov2": {
+   "spotted_lodo": 0.41
+  }
+ },
+ "SpottedHyenaID415": {
+  "megad": {
+   "spotted_lodo": 0.36
+  },
+  "miewid": {
+   "spotted_lodo": 0.36
+  },
+  "dinov2": {
+   "spotted_lodo": 0.34
+  }
+ }
+}

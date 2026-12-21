@@ -1,0 +1,44 @@
+{
+ "SpottedHyenaID415": {
+  "megad": {
+   "spotted_lodo": 0.45,
+   "d2k_lodo": 0.6125,
+   "baseline": 0.225,
+   "backbone_sloc": 0.45
+  },
+  "miewid": {
+   "spotted_lodo": 0.45,
+   "d2k_lodo": 0.7125,
+   "baseline": 0.5,
+   "backbone_sloc": 0.6125
+  }
+ },
+ "LeopardID102": {
+  "megad": {
+   "spotted_lodo": 0.55,
+   "d2k_lodo": 0.55,
+   "baseline": 0.275,
+   "backbone_sloc": 0.5125
+  },
+  "miewid": {
+   "spotted_lodo": 0.55,
+   "d2k_lodo": 0.775,
+   "baseline": 0.6125,
+   "backbone_sloc": 0.75
+  }
+ },
+ "SpottedHyenaID109": {
+  "megad": {
+   "spotted_lodo": 0.35,
+   "d2k_lodo": 0.55,
+   "baseline": 0.3125,
+   "backbone_sloc": 0.475
+  },
+  "miewid": {
+   "spotted_lodo": 0.55,
+   "d2k_lodo": 0.75,
+   "baseline": 0.5625,
+   "backbone_sloc": 0.6625
+  }
+ }
+}

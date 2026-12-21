@@ -9,13 +9,15 @@ from spotted.similarity import cosine_similarity
 
 
 class ResidualHead(nn.Module):
+    """x + up(relu(down(x))), with linear down/up projections through a rank-``rank`` bottleneck."""
+
     def __init__(self, dim: int, rank: int = 32):
         super().__init__()
-        self.encoder = nn.Sequential(nn.Linear(dim, rank), nn.ReLU(), nn.Linear(rank, rank))
-        self.decoder = nn.Sequential(nn.Linear(rank, rank), nn.ReLU(), nn.Linear(rank, dim))
+        self.down = nn.Linear(dim, rank)
+        self.up = nn.Linear(rank, dim)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return x + self.decoder(F.relu(self.encoder(x)))
+        return x + self.up(F.relu(self.down(x)))
 
 
 def location_loss(
@@ -45,6 +47,10 @@ def train_location_head(
     rank: int = 32,
     device: str = "cuda",
     seed: int = 0,
+    lambda_pos: float = 1.0,
+    lambda_neg: float = 2.0,
+    positive_target: float = 0.7,
+    progress: bool = True,
 ) -> ResidualHead:
     """Full-batch training of a :class:`ResidualHead` on location pseudo-labels.
 
@@ -55,12 +61,13 @@ def train_location_head(
     head = ResidualHead(features.shape[1], rank=rank).to(device)
     x, s_loc = features.float().to(device), s_loc.to(device)
     optimizer = torch.optim.Adam(head.parameters(), lr=lr)
-    for _ in tqdm(range(epochs), desc="location head"):
+    for _ in tqdm(range(epochs), desc="location head", disable=not progress):
         out = F.normalize(head(x), dim=1)
         sim = out @ out.T
         if clip_negatives:
             sim = sim.clamp(min=0)
-        loss = location_loss(sim, s_loc)
+        loss = location_loss(sim, s_loc, lambda_pos=lambda_pos, lambda_neg=lambda_neg,
+                             positive_target=positive_target)
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
